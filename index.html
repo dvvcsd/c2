@@ -1,105 +1,239 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Code2Print - email your programming code and output as a printable PDF.">
+  <meta name="description" content="Code2Print - Submit programming code as a printable PDF.">
+
   <title>Code2Print | Code Submission</title>
+
   <link rel="stylesheet" href="assets/css/style.css">
+
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="assets/js/app.js"></script>
 </head>
+
 <body>
+
   <header class="topbar">
     <a class="brand" href="./" aria-label="Code2Print home">
       <span class="brand-mark">C2P</span>
-      <span><strong>Code2Print</strong><small>College Code Portal</small></span>
+      <span>
+        <strong>Code2Print</strong>
+        <small>College Code Portal</small>
+      </span>
     </a>
-    <span class="top-note"><span class="status-dot"></span> Student submission</span>
+
+    <span class="top-note">
+      <span class="status-dot"></span>
+      Student Submission
+    </span>
   </header>
 
   <main class="page-shell">
+
     <section class="intro">
       <div>
-        <p class="eyebrow">CODE SUBMISSION, SIMPLIFIED</p>
-        <h1>Your code.<br><span>Ready to print.</span></h1>
-        <p class="intro-copy">Enter your details, paste your program and its input/output, then send a clean PDF directly to your Gmail.</p>
-      </div>
-      <div class="intro-art" aria-hidden="true">
-        <div class="paper">
-          <div class="paper-head"></div><i></i><i></i><i class="short"></i>
-          <div class="paper-code"><b></b><b></b><b></b><b></b></div>
-          <div class="paper-foot"></div>
-        </div>
-        <span class="art-chip">PDF</span>
+        <p class="eyebrow">CODE SUBMISSION</p>
+
+        <h1>
+          Your code. <span>Ready to print.</span>
+        </h1>
+
+        <p class="intro-copy">
+          Enter your details, paste your program and output,
+          and submit your practical as a PDF.
+        </p>
       </div>
     </section>
 
     <section class="workspace">
+
       <form id="practicalForm" class="form-card">
+
+        <!-- Student Details -->
+
         <div class="section-heading">
-          <div><span class="step">01</span><h2>Student details</h2></div>
-          <span class="required-note">All fields required</span>
+          <h2>Student Details</h2>
+          <span class="required-note">* Required fields</span>
         </div>
+
         <div class="field-grid">
-          <label>Full name *
-            <input name="studentName" id="studentName" autocomplete="name" required maxlength="100" placeholder="Enter your full name">
+
+          <label for="studentName">
+            Full Name *
+            <input
+              name="studentName"
+              id="studentName"
+              autocomplete="name"
+              required
+              maxlength="100"
+              placeholder="Enter your full name"
+            >
           </label>
-          <label>Roll number *
-            <input name="rollNumber" id="rollNumber" required maxlength="40" placeholder="Enter your roll number">
+
+          <label for="rollNumber">
+            Roll Number *
+            <input
+              name="rollNumber"
+              id="rollNumber"
+              required
+              maxlength="40"
+              placeholder="Enter your roll number"
+            >
           </label>
-          <label class="full">Gmail address *
-            <input name="email" id="email" type="email" autocomplete="email" required maxlength="254" placeholder="yourname@gmail.com">
-            <small>Your PDF will be sent to this email address.</small>
+
+          <label for="email">
+            Gmail Address *
+            <input
+              name="email"
+              id="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              placeholder="yourname@gmail.com"
+            >
           </label>
+
         </div>
+
+        <!-- Code and Output -->
 
         <div class="section-heading section-gap">
-          <div><span class="step">02</span><h2>Program input and output</h2></div>
-        </div>
-        <label class="editor-label" for="code">Program / source code * <span>Paste your complete code</span></label>
-        <div class="editor-wrap">
-          <div class="editor-bar"><span><i></i><i></i><i></i></span><span>SOURCE CODE</span><span id="lineCount">1 line</span></div>
-          <textarea id="code" class="code-input" spellcheck="false" required placeholder="Paste your source code here..."></textarea>
+          <h2>Program Source Code & Output</h2>
         </div>
 
-     
+        <div class="code-output-grid">
 
-        <label class="editor-label output-label" for="output">Program output <span>Output displayed after execution</span></label>
-        <textarea id="output" class="output-input" spellcheck="false" placeholder="Paste the program output here..."></textarea>
+          <!-- Source Code Editor -->
+
+          <div class="editor-panel">
+
+            <label class="editor-label" for="code">
+              Source Code *
+              <span id="lineCount">1 line</span>
+            </label>
+
+            <div class="editor-wrap">
+
+              <div class="editor-bar">
+                <span><i></i><i></i><i></i></span>
+                <span>SOURCE CODE</span>
+                <span>EDITOR</span>
+              </div>
+
+              <textarea
+                id="code"
+                class="code-input"
+                spellcheck="false"
+                required
+                placeholder="Paste your complete source code here..."
+              ></textarea>
+
+            </div>
+
+          </div>
+
+          <!-- Output Editor -->
+
+          <div class="editor-panel">
+
+            <label class="editor-label" for="output">
+              Program Output
+              <span>Execution result</span>
+            </label>
+
+            <div class="editor-wrap">
+
+              <div class="editor-bar">
+                <span><i></i><i></i><i></i></span>
+                <span>PROGRAM OUTPUT</span>
+                <span>CONSOLE</span>
+              </div>
+
+              <textarea
+                id="output"
+                class="output-input"
+                spellcheck="false"
+                placeholder="Paste your program output here..."
+              ></textarea>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Submission Actions -->
 
         <div class="form-actions">
-          <p class="privacy-note"><span>🔒</span> Your PDF is created in your browser. Apps Script is used only to email it.</p>
+
+          <p class="privacy-note">
+            PDF is generated in your browser and emailed through the college email service.
+          </p>
+
           <div class="button-row">
-            <button type="button" class="btn btn-secondary" id="downloadBtn">↓ Download PDF</button>
-            <button type="submit" class="btn btn-primary" id="sendBtn">Send PDF to Gmail <span>→</span></button>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="downloadBtn"
+            >
+              ↓ Download PDF
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="sendBtn"
+            >
+              Send PDF to Gmail →
+            </button>
+
           </div>
-          <p id="status" class="status" role="status" aria-live="polite"></p>
+
+          <p
+            id="status"
+            class="status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
         </div>
+
       </form>
 
-      <aside class="side-card">
-        <div class="side-icon">✦</div>
-        <h3>Before you submit</h3>
-        <ul>
-          <li>Enter your correct name.</li>
-          <li>Check your roll number.</li>
-          <li>Paste your complete source code.</li>
-          <li>Enter program input and output.</li>
-          <li>Verify your Gmail address.</li>
-        </ul>
-        <div class="side-divider"></div>
-        <h3>What happens next?</h3>
-        <p>Code2Print creates an A4 PDF in your browser and sends it to your Gmail through the college email service.</p>
-        <div class="format-tag"><span>PDF</span> A4 printable format</div>
-      </aside>
     </section>
-    <footer>Code2Print <span>•</span> Verify your PDF before printing.</footer>
+
+    <footer>
+      Code2Print <span>•</span> Verify your PDF before printing.
+    </footer>
+
   </main>
 
-  <iframe name="appsScriptResponse" id="appsScriptResponse" class="hidden-frame" title="Email service response"></iframe>
-  <form id="emailBridge" method="post" target="appsScriptResponse" class="hidden-form">
-    <input type="hidden" name="payload" id="bridgePayload">
+  <!-- Apps Script Email Integration -->
+
+  <iframe
+    name="appsScriptResponse"
+    id="appsScriptResponse"
+    class="hidden-frame"
+    title="Email service response"
+  ></iframe>
+
+  <form
+    id="emailBridge"
+    method="post"
+    target="appsScriptResponse"
+    class="hidden-form"
+  >
+    <input
+      type="hidden"
+      name="payload"
+      id="bridgePayload"
+    >
   </form>
+
 </body>
 </html>
